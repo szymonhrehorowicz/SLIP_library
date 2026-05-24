@@ -10,6 +10,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(GTest CONFIG REQUIRED)
 find_package(etl CONFIG REQUIRED)
+find_package(pybind11 CONFIG REQUIRED)
+
+pybind11_add_module(slip bindings/slip_pybind.cpp)
+target_include_directories(slip PRIVATE bindings)
+target_link_libraries(slip PRIVATE slip_lib)
 
 # --- Library ---
 add_library(slip_lib

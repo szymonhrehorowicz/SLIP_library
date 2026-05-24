@@ -1,6 +1,7 @@
 {
   "dependencies": [
     "etl",
-    "gtest"
+    "gtest",
+    "pybind11"
   ]
 }
