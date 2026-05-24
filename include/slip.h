@@ -11,15 +11,21 @@
 
 #pragma once
 
-#include <vector>
+#include "etl/vector.h"
+#include <cstdint>
 
 namespace Slip {
 
-std::vector<uint8_t> slip_encode(const std::vector<uint8_t> &input);
+constexpr uint8_t max_frame_size{34u};
+constexpr uint8_t max_number_of_frames{16u};
 
-std::vector<uint8_t> slip_decode(const std::vector<uint8_t> &frame);
+etl::vector<uint8_t, max_frame_size>
+slip_encode(const etl::vector<uint8_t, max_frame_size> &input);
 
-std::vector<std::vector<uint8_t>>
-slip_decode_stream(const std::vector<uint8_t> &stream);
+etl::vector<uint8_t, max_frame_size>
+slip_decode(const etl::vector<uint8_t, max_frame_size> &frame);
+
+etl::vector<etl::vector<uint8_t, max_frame_size>, max_number_of_frames>
+slip_decode_stream(const etl::vector<uint8_t, max_frame_size> &stream);
 
 } // namespace Slip
