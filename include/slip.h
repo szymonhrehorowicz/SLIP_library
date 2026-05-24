@@ -11,4 +11,15 @@
 
 #pragma once
 
-namespace Slip {}
+#include <vector>
+
+namespace Slip {
+
+std::vector<uint8_t> slip_encode(const std::vector<uint8_t> &input);
+
+std::vector<uint8_t> slip_decode(const std::vector<uint8_t> &frame);
+
+std::vector<std::vector<uint8_t>>
+slip_decode_stream(const std::vector<uint8_t> &stream);
+
+} // namespace Slip

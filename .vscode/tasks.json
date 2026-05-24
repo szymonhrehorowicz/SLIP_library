@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure (CMake preset)",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--preset=default"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build (CMake preset)",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "build"],
+      "group": "build",
+      "dependsOn": ["Configure (CMake preset)"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Run slip_tests",
+      "type": "shell",
+      "command": "./build/slip_tests.exe",
+      "group": "test",
+      "dependsOn": ["Build (CMake preset)"],
+      "problemMatcher": []
+    }
+  ]
+}
